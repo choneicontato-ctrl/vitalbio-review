@@ -23,13 +23,42 @@ const topics = [
   'How to Verify GMP Certification and Refund Policies on Direct-to-Consumer Supplements'
 ];
 
-const nextTopic = topics.find((t) => !articles.some((a) => a.topic === t));
-if (!nextTopic) {
-  console.log('All scheduled topics have already been published.');
-  process.exit(0);
-}
+const SUBTOPICS = [
+  'Daily Amino Acid Intake and Lean Muscle Maintenance After 40',
+  'Nitrates, Beetroot, and Vascular Support Basics for Older Adults',
+  'Cellular Energy Habits: Movement, Sleep Architecture, and CoQ10 Labels',
+  'Macular Carotenoids (Lutein and Zeaxanthin) on Vision Supplement Labels',
+  'Type I, II, and III Collagen Peptides: Matching Sources to Goals',
+  'Standardized Botanical Extracts vs Whole Herb Powders Explained',
+  'Iodine, Selenium, and Nutrient Timing Awareness for Thyroid Wellness',
+  'B-Vitamins, Alpha-Lipoic Acid, and Nerve Comfort Label Reading',
+  'Third-Party Lab Testing (NSF, USP, ISO) on US Supplement Bottles',
+  'Proprietary Blends vs Transparent Milligram Dosages When Comparing Brands'
+];
 
-const prompt = `Write a neutral, evidence-conscious educational buyer guide in US English (550-700 words) on: "${nextTopic}".
+const ANGLES = [
+  'US Buyer Label Checklist',
+  'Dosage & Serving Size Breakdown',
+  'Common Marketing Red Flags',
+  'Lifestyle Pairing & Consistency Tips',
+  'How to Compare Two Formulas Side by Side'
+];
+
+const matrixTopics = SUBTOPICS.flatMap((sub) => ANGLES.map((ang) => `${sub}: ${ang}`));
+const scheduledTopic = [...topics, ...matrixTopics].find((t) => !articles.some((a) => a.topic === t));
+const isEvergreenMode = !scheduledTopic;
+const recentTitles = articles.map((a) => a.title).filter(Boolean).slice(0, 40);
+const nextTopic = scheduledTopic || `Evergreen US Supplement Buyer Education Guide (${new Date().toISOString().split('T')[0]})`;
+
+const prompt = isEvergreenMode
+  ? `Choose 1 fresh, specific, non-duplicate educational US English topic (550-700 words) helping US consumers read Supplement Facts labels, compare ingredient forms, spot proprietary blend ambiguity, verify GMP/third-party testing, or pair nutrition with daily healthy habits.
+Avoid overlapping these recent titles:
+${recentTitles.map((t, i) => `${i + 1}. ${t}`).join('\n')}
+Rules:
+- Informational only; NO medical claims, NO cures, NO invented clinical percentages, NO invented prices or discounts.
+- Remind readers to review Supplement Facts labels and consult a healthcare professional.
+- Return ONLY valid JSON with keys: "title", "slug", "description", "html" (using only <h2>, <p>, <ul>, <li> tags).`
+  : `Write a neutral, evidence-conscious educational buyer guide in US English (550-700 words) on: "${nextTopic}".
 Rules:
 - Informational only; NO medical claims, NO cures, NO invented clinical percentages, NO invented prices or discounts.
 - Remind readers to review Supplement Facts labels and consult a healthcare professional.
