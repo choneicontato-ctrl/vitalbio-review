@@ -261,6 +261,8 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
     .btn-primary:hover { background:var(--color-primary-dark); transform:translateY(-1px); }
     .cat-pill.active { background:var(--color-primary); color:#fff; border-color:var(--color-primary); }
   </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C40CK4476Q"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C40CK4476Q');</script>
 </head>
 <body class="antialiased">
   <header class="sticky top-0 z-50 bg-[var(--color-surface)] border-b border-[var(--color-border)] shadow-sm">
