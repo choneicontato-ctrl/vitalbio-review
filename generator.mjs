@@ -6,13 +6,15 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
 // ============================================================
-// THEME & PORTAL CONFIG (Master Portal Template — Niche #6)
+// THEME & PORTAL CONFIG (Master Portal Template v2 — Variant B: Versus Spec Hub)
 // ============================================================
 const THEME = {
   siteName: 'VitalBio Review',
   siteUrl: 'https://vitalbio-review.pages.dev',
   tagline: 'Independent Dietary Supplement Reviews, Ingredient Overviews & Buyer Guides (US)',
+  layoutVariant: 'versus',
   adsenseId: 'ca-pub-9496112845527598',
+  ga4Id: 'G-C40CK4476Q',
   indexNowKey: '4f8a2c9e1b7d3a6f5e0c8d2a9b4e7f1c',
   colors: {
     primary: '#0f766e',
@@ -35,7 +37,7 @@ const CATEGORIES = [
   'Brain, Vision & Balance',
   'Metabolic & Thyroid',
   'Nerve, Joint & Immunity',
-  'Men\'s Vitality'
+  "Men's Vitality"
 ];
 
 const PRODUCTS = [
@@ -43,8 +45,13 @@ const PRODUCTS = [
     slug: 'advanced-mitochondrial-formula-review',
     name: 'Advanced Mitochondrial Formula',
     category: 'Cellular & Energy',
-    badge: 'Editor Pick',
+    badge: 'Cellular Focus',
     format: 'Capsules · Cellular Energy',
+    formType: 'capsule',
+    bestFor: 'Adults seeking daily cellular energy and mitochondrial support',
+    notFor: 'Buyers looking for a stimulant-heavy instant pre-workout',
+    pros: ['Targeted mitochondrial nutrition profile', 'Convenient daily capsule format', 'Direct official manufacturer checkout'],
+    cons: ['Requires consistent daily routine to evaluate', 'Review full label with a clinician if taking medications'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2005677/image/product/HTSSBU9E.png',
     summary: 'Dietary supplement formulated to support mitochondrial function, daily cellular energy production, and resilience against everyday fatigue.',
     highlights: ['Focuses on cellular mitochondrial support', 'Designed for adults seeking steady daily energy', 'Official manufacturer page lists full supplement facts and guarantee terms'],
@@ -56,6 +63,11 @@ const PRODUCTS = [
     category: 'Brain, Vision & Balance',
     badge: 'AREDS-2 Focus',
     format: 'Capsules · Eye Health (55+)',
+    formType: 'capsule',
+    bestFor: 'Adults 55+ prioritizing nutritional eye and vision support',
+    notFor: 'Users seeking prescription optical care or medical treatment',
+    pros: ['Inspired by AREDS-2 nutritional research principles', 'Easy daily capsule format for mature adults', 'Direct vendor bundles and refund terms on official site'],
+    cons: ['Not a substitute for regular eye exams', 'Verify full Supplement Facts panel before ordering'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_1742473/image/product/3XSZ013Y.png',
     summary: 'Eye health and vision support supplement inspired by AREDS-2 nutritional research, designed primarily for adults aged 55 and older.',
     highlights: ['Built around AREDS-2 nutritional principles', 'Targeted toward mature adults prioritizing visual clarity', 'Verify official bottle packages and return policy on the vendor page'],
@@ -65,11 +77,16 @@ const PRODUCTS = [
     slug: 'thyrafemme-balance-review',
     name: 'Thyrafemme Balance',
     category: 'Metabolic & Thyroid',
-    badge: 'Women\'s Support',
+    badge: "Women's Support",
     format: 'Capsules · Thyroid & Energy',
+    formType: 'capsule',
+    bestFor: 'Women seeking daily nutritional support for thyroid balance and energy',
+    notFor: 'Anyone replacing prescribed thyroid hormone therapy',
+    pros: ['Formulated specifically for women’s wellness routines', 'Addresses energy, clarity, hair, and skin nutrition together', 'Direct official checkout'],
+    cons: ['Always consult an endocrinologist if on thyroid medication', 'Check iodine or botanical sensitivities on the label'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_4869498/image/product/T8S6E10N.png',
     summary: 'Japanese-inspired daily supplement formulated for women seeking nutritional support for thyroid balance, energy, mental clarity, skin, and hair.',
-    highlights: ['Tailored specifically for women\'s daily wellness', 'Addresses energy, brain fog, and hair/skin nutrition', 'Check official vendor page for complete ingredient label'],
+    highlights: ["Tailored specifically for women's daily wellness", 'Addresses energy, brain fog, and hair/skin nutrition', 'Check official vendor page for complete ingredient label'],
     url: 'https://getthyrafemme.cc/dtc/#aff=EduardoRodrigues'
   },
   {
@@ -78,6 +95,11 @@ const PRODUCTS = [
     category: 'Cellular & Energy',
     badge: '8 Essential Aminos',
     format: 'Tablets · Muscle & Recovery',
+    formType: 'tablet',
+    bestFor: 'Active adults and seniors supporting lean muscle and recovery',
+    notFor: 'Users who dislike swallowing tablets and prefer shakes',
+    pros: ['Contains all 8 essential amino acids in a balanced ratio', 'Popular alternative for low-calorie protein efficiency', 'Well-documented official manufacturer page'],
+    cons: ['Tablet serving size may feel large for some users', 'Pair with adequate daily nutrition and movement'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2005677/image/product/L69W6Z7Q.png',
     summary: 'Essential amino acid blend featuring all 8 essential amino acids designed to support lean muscle maintenance, strength, and post-activity recovery.',
     highlights: ['Contains all 8 essential amino acids in balanced ratio', 'Formulated for high protein utilization efficiency', 'Popular among active adults and seniors maintaining muscle mass'],
@@ -87,8 +109,13 @@ const PRODUCTS = [
     slug: 'circo2-nitric-oxide-booster-review',
     name: 'CircO2 Nitric Oxide Booster',
     category: 'Cellular & Energy',
-    badge: 'Circulation',
+    badge: 'Dissolvable Lozenge',
     format: 'Lozenges · Nitric Oxide',
+    formType: 'lozenge',
+    bestFor: 'Adults preferring a dissolvable lozenge for nitric oxide and circulation support',
+    notFor: 'Buyers who prefer tasteless swallowable capsules',
+    pros: ['Dissolvable lozenge format avoids swallowing pills', 'Targeted at natural nitric oxide pathway and stamina', 'Clear usage directions on official manufacturer site'],
+    cons: ['Discuss with a doctor if using blood-pressure medications', 'Flavor preference varies with lozenge supplements'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2005677/image/product/H4VEJAAT.gif',
     summary: 'Natural nitric oxide boosting formula crafted to support healthy blood flow, circulation, stamina, and daily vitality.',
     highlights: ['Targeted at natural nitric oxide pathway support', 'Designed for healthy circulation and stamina', 'Full usage instructions available on the official website'],
@@ -100,6 +127,11 @@ const PRODUCTS = [
     category: 'Brain, Vision & Balance',
     badge: 'Cognitive Support',
     format: 'Tablets · Memory & Focus',
+    formType: 'tablet',
+    bestFor: 'Adults seeking botanical nootropic support for recall and focus',
+    notFor: 'Buyers looking for a single-ingredient capsule',
+    pros: ['Combines Bacopa Monnieri, Ginkgo Biloba, and phosphatidylserine', 'Focused on everyday mental sharpness and recall', 'Direct manufacturer ordering and support'],
+    cons: ['Multi-ingredient blend requires checking medication interactions', 'Tablet format rather than liquid or powder'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2005677/image/product/Z7GY27KT.png',
     summary: 'Brain health supplement combining Bacopa Monnieri, Ginkgo Biloba, and phosphatidylserine to support memory recall, focus, and mental clarity.',
     highlights: ['Includes Bacopa Monnieri, Ginkgo Biloba, and phosphatidylserine', 'Designed for focus, recall, and everyday mental sharpness', 'Review official dosage and safety notes before use'],
@@ -110,7 +142,12 @@ const PRODUCTS = [
     name: 'Advanced Collagen Plus',
     category: 'Nerve, Joint & Immunity',
     badge: 'Skin & Joints',
-    format: 'Powder/Formula · Collagen',
+    format: 'Powder · Collagen Formula',
+    formType: 'powder',
+    bestFor: 'Adults supporting skin elasticity, hair, nails, and joint comfort',
+    notFor: 'Strict vegans (confirm collagen source on the official label)',
+    pros: ['Powder format mixes easily into morning beverages', 'Supports skin appearance and connective tissue wellness', 'Transparent manufacturer page'],
+    cons: ['Requires mixing rather than grab-and-go capsules', 'Check allergen and source notes on official label'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2005677/image/product/KMVR2X92.gif',
     summary: 'Collagen supplement designed to nourish skin elasticity, hair, nails, joint comfort, and connective tissue wellness.',
     highlights: ['Supports skin appearance, hair, and joint comfort', 'Easy to integrate into a daily morning routine', 'Confirm serving size and ingredient profile on the official page'],
@@ -122,6 +159,11 @@ const PRODUCTS = [
     category: 'Nerve, Joint & Immunity',
     badge: 'Nerve Comfort',
     format: 'Capsules · Nerve Health',
+    formType: 'capsule',
+    bestFor: 'Adults seeking botanical support for peripheral nerve comfort',
+    notFor: 'Anyone needing clinical neurological diagnosis or prescription treatment',
+    pros: ['Plant-based capsule formulation for everyday nerve comfort', 'Direct vendor checkout with published guarantee terms', 'Simple daily capsule schedule'],
+    cons: ['Consult a clinician if taking prescription nerve medications', 'Individual response varies across botanical blends'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_907908/image/product/ILRWNJMV.png',
     summary: 'Botanical dietary supplement created to support peripheral nerve comfort, calmness, and everyday mobility.',
     highlights: ['Focused on nerve comfort and daily relaxation', 'Plant-based formulation sold directly via official portal', 'Consult a clinician if taking prescription nerve medications'],
@@ -133,6 +175,11 @@ const PRODUCTS = [
     category: 'Brain, Vision & Balance',
     badge: 'Balance Support',
     format: 'Capsules · Equilibrium',
+    formType: 'capsule',
+    bestFor: 'Adults looking for nutritional support for inner balance and steadiness',
+    notFor: 'Acute vertigo symptoms requiring immediate medical evaluation',
+    pros: ['Targeted daily formula for equilibrium and cognitive confidence', 'Direct-to-consumer bundles via official site', 'Straightforward capsule dosing'],
+    cons: ['Persistent dizziness should always be evaluated by a physician', 'Check complete ingredient list on official page'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_3726033/image/product/38BSEMJ3.png',
     summary: 'Daily nutritional formula designed to support inner balance, steadiness, and everyday cognitive confidence.',
     highlights: ['Created for adults looking for daily balance support', 'Direct-to-consumer bundles via official website', 'Check label and contraindications on vendor site'],
@@ -144,6 +191,11 @@ const PRODUCTS = [
     category: 'Nerve, Joint & Immunity',
     badge: 'Immune Shake',
     format: 'Powder · Antioxidant Blend',
+    formType: 'powder',
+    bestFor: 'Users who prefer a scoop-and-mix antioxidant green drink over pills',
+    notFor: 'Travelers who prefer compact pre-measured capsules',
+    pros: ['Convenient daily antioxidant shake format', 'Combines phytonutrients and botanical extracts', 'Easy alternative for people avoiding capsules'],
+    cons: ['Green powder taste is subjective', 'Check full Supplement Facts on the vendor page'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2388327/image/product/WR782KJI.png',
     summary: 'Ready-to-mix antioxidant green powder formula combining phytonutrients and botanicals to support immune system resilience.',
     highlights: ['Convenient scoop-and-mix daily antioxidant shake', 'Combines botanical extracts and immune-supporting nutrients', 'Review full ingredient panel on the official order page'],
@@ -155,6 +207,11 @@ const PRODUCTS = [
     category: 'Nerve, Joint & Immunity',
     badge: 'US GMP Made',
     format: 'Veggie Capsules · Superfood',
+    formType: 'capsule',
+    bestFor: 'Buyers wanting a clean single-ingredient Moringa oleifera veggie capsule',
+    notFor: 'Users seeking a complex multi-botanical blend',
+    pros: ['100% pure Moringa oleifera leaf in veggie capsules', 'Manufactured in a US GMP-registered facility', 'Simple single-ingredient transparency'],
+    cons: ['Single-ingredient profile rather than a broad multi-nutrient blend', 'Verify serving size on the official bottle label'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2246005/image/product/5FKOSIVJ.png',
     summary: 'Pure Moringa oleifera leaf vegetable capsules manufactured in the United States in a GMP-registered facility for daily green superfood nutrition.',
     highlights: ['100% pure Moringa oleifera leaf in veggie capsules', 'Manufactured in a US GMP-compliant facility', 'Simple single-ingredient botanical superfood profile'],
@@ -164,8 +221,13 @@ const PRODUCTS = [
     slug: 'keyslim-drops-review',
     name: 'Keyslim Drops',
     category: 'Metabolic & Thyroid',
-    badge: 'Liquid Formula',
+    badge: 'Liquid Format',
     format: 'Liquid Drops · Metabolic',
+    formType: 'liquid',
+    bestFor: 'Adults preferring liquid drops to complement diet and active routines',
+    notFor: 'Buyers expecting results without nutrition and lifestyle habits',
+    pros: ['Liquid dropper format avoids swallowing pills', 'Easy to adjust into a daily routine', 'Direct official checkout'],
+    cons: ['Best used alongside balanced diet and physical activity', 'Check ingredient label and refund terms on official site'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_3328630/image/product/ANFZS5P1.png',
     summary: 'Liquid drop supplement formulated to complement a balanced diet and active routine for metabolic and weight management support.',
     highlights: ['Liquid dropper format for easy daily dosing', 'Designed to pair with healthy nutrition and activity', 'Check official vendor page for usage directions and pricing'],
@@ -174,41 +236,70 @@ const PRODUCTS = [
   {
     slug: 'alpha-drive-24-review',
     name: 'Alpha Drive 24',
-    category: 'Men\'s Vitality',
-    badge: 'Top Rated',
-    format: 'Capsules · Men\'s Energy',
+    category: "Men's Vitality",
+    badge: "Men's Energy",
+    format: "Capsules · Men's Energy",
+    formType: 'capsule',
+    bestFor: 'Adult men seeking daily energy, drive, and stamina support',
+    notFor: 'Anyone under 18 or replacing medical hormone evaluation',
+    pros: ["Formulated specifically for adult men's vitality", 'Convenient daily capsule schedule', 'Direct manufacturer website checkout'],
+    cons: ['Verify complete label and contraindications before use', 'Consistency matters over several weeks'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_3603439/image/product/BNIHEUF3.png',
-    summary: 'Men\'s vitality supplement formulated to support daily drive, stamina, energy levels, and physical confidence.',
-    highlights: ['Formulated specifically for adult men\'s vitality', 'Supports daily stamina and energy routines', 'Available directly through the official website'],
+    summary: "Men's vitality supplement formulated to support daily drive, stamina, energy levels, and physical confidence.",
+    highlights: ["Formulated specifically for adult men's vitality", 'Supports daily stamina and energy routines', 'Available directly through the official website'],
     url: 'https://alphadrive24.com/landing-page--v2#aff=EduardoRodrigues'
   },
   {
     slug: 'goliath-xl-10-review',
     name: 'Goliath XL 10',
-    category: 'Men\'s Vitality',
-    badge: 'Men\'s Formula',
+    category: "Men's Vitality",
+    badge: "Men's Formula",
     format: 'Capsules · Performance',
+    formType: 'capsule',
+    bestFor: 'Adult men prioritizing botanical circulation and vigor support',
+    notFor: 'Individuals taking nitrates or blood-pressure drugs without physician clearance',
+    pros: ['Botanical blend tailored for adult male stamina', 'Direct official site with customer support', 'Simple capsule format'],
+    cons: ['Consult a physician if on cardiovascular medications', 'Confirm full Supplement Facts on official page'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_4038747/image/product/VK5DCQEA.png',
-    summary: 'Natural men\'s vitality and performance supplement crafted for daily vigor, circulation support, and stamina.',
+    summary: "Natural men's vitality and performance supplement crafted for daily vigor, circulation support, and stamina.",
     highlights: ['Botanical blend tailored for adult men', 'Focused on stamina and everyday vitality', 'Verify ingredients and guarantee on the official page'],
     url: 'https://getgoliathxl10.com/read#aff=EduardoRodrigues'
   },
   {
     slug: 'prime-perform-supplement-review',
     name: 'Prime Perform Supplement',
-    category: 'Men\'s Vitality',
+    category: "Men's Vitality",
     badge: 'Vitality Support',
-    format: 'Capsules · Men\'s Wellness',
+    format: "Capsules · Men's Wellness",
+    formType: 'capsule',
+    bestFor: 'Adult men looking for a straightforward daily wellness capsule',
+    notFor: 'Buyers seeking powder shakes or liquid drops',
+    pros: ['Simple daily capsule routine for male wellness', 'Direct manufacturer checkout and support', 'Clear official website presentation'],
+    cons: ['Verify exact serving size and return policy before buying', 'Informational overview only — consult a doctor if unsure'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_3470493/image/product/IKKHVZ94.png',
-    summary: 'Natural dietary supplement designed to support men\'s energy, performance, and overall wellness.',
+    summary: "Natural dietary supplement designed to support men's energy, performance, and overall wellness.",
     highlights: ['Daily capsule routine for adult male vitality', 'Direct manufacturer checkout and customer support', 'Review full supplement facts on the vendor page'],
     url: 'https://primeperformpro.com/welcome/#aff=EduardoRodrigues'
   }
 ];
 
+const COMPARISONS = [
+  ['advanced-mitochondrial-formula-review', 'circo2-nitric-oxide-booster-review'],
+  ['advanced-mitochondrial-formula-review', 'advanced-amino-formula-review'],
+  ['igenics-vision-review', 'advanced-memory-formula-review'],
+  ['advanced-memory-formula-review', 'vertigenics-balance-review'],
+  ['thyrafemme-balance-review', 'keyslim-drops-review'],
+  ['tonicgreens-immunity-review', 'moringa-leaf-capsules-review'],
+  ['advanced-collagen-plus-review', 'nerve-fresh-review'],
+  ['alpha-drive-24-review', 'goliath-xl-10-review']
+].map(([slugA, slugB]) => {
+  const a = PRODUCTS.find((p) => p.slug === slugA);
+  const b = PRODUCTS.find((p) => p.slug === slugB);
+  return { slug: `compare-${slugA.replace(/-review$/, '')}-vs-${slugB.replace(/-review$/, '')}`, a, b };
+}).filter((c) => c.a && c.b);
+
 const UPDATED_AT = new Date().toISOString().split('T')[0];
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
 const extraArticles = fs.existsSync('articles.json') ? JSON.parse(fs.readFileSync('articles.json', 'utf8')) : [];
 
 const cssVars = `:root{
@@ -225,7 +316,7 @@ const cssVars = `:root{
   --color-highlight:${THEME.colors.highlight};
 }`;
 
-const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYPE html>
+const layout = (title, desc, canonical, bodyHtml, extraSchema = '', stickyBar = '') => `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -261,20 +352,18 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
     .btn-primary:hover { background:var(--color-primary-dark); transform:translateY(-1px); }
     .cat-pill.active { background:var(--color-primary); color:#fff; border-color:var(--color-primary); }
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C40CK4476Q"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C40CK4476Q');</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=${THEME.ga4Id}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${THEME.ga4Id}');</script>
 </head>
-<body class="antialiased">
+<body class="antialiased ${stickyBar ? 'pb-20 md:pb-0' : ''}">
   <header class="sticky top-0 z-50 bg-[var(--color-surface)] border-b border-[var(--color-border)] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <a href="/" class="font-extrabold text-xl tracking-tight text-[var(--color-primary)]">🔬 ${esc(THEME.siteName)}</a>
-      <div class="hidden md:flex flex-1 max-w-md relative">
-        <input id="searchBox" type="search" placeholder="Search supplements, ingredients, guides..." class="w-full pl-4 pr-4 py-2 text-sm border border-[var(--color-border)] rounded-full bg-[var(--color-background)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
-      </div>
       <nav class="flex items-center gap-4 text-xs font-semibold text-[var(--color-muted)]">
-        <a href="/#catalog" class="hover:text-[var(--color-primary)]">Reviews</a>
-        <a href="/#guides" class="hover:text-[var(--color-primary)]">Buying Guides</a>
-        <a href="/disclosure" class="hover:text-[var(--color-primary)]">Disclosure</a>
+        <a href="/#finder" class="hover:text-[var(--color-primary)]">Formula Finder</a>
+        <a href="/#comparisons" class="hover:text-[var(--color-primary)]">Vs Comparisons</a>
+        <a href="/#matrix" class="hover:text-[var(--color-primary)]">Spec Table</a>
+        <a href="/#guides" class="hover:text-[var(--color-primary)]">Guides</a>
       </nav>
     </div>
     <div class="border-t border-[var(--color-border)] bg-[var(--color-surface)]">
@@ -285,6 +374,7 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6">${bodyHtml}</main>
+  ${stickyBar}
 
   <footer class="bg-[var(--color-surface)] border-t border-[var(--color-border)] mt-12 py-10 text-xs text-[var(--color-muted)]">
     <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-3 gap-8">
@@ -306,7 +396,7 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
         </ul>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-[var(--color-border)] text-center">© 2026 ${esc(THEME.siteName)} · Independent Editorial Portal · Updated ${UPDATED_AT}</div>
+    <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-[var(--color-border)] text-center">© 2026 ${esc(THEME.siteName)} · Independent Supplement Spec Hub · Updated ${UPDATED_AT}</div>
   </footer>
 
   <script>
@@ -330,6 +420,22 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
 </body>
 </html>`;
 
+const finderScript = `<script>
+  const FINDER_DATA = ${JSON.stringify(PRODUCTS.map((p) => ({
+    slug: p.slug, name: p.name, category: p.category, badge: p.badge, format: p.format, formType: p.formType, bestFor: p.bestFor, url: p.url
+  })))};
+  function runFinder() {
+    const goal = document.getElementById('fGoal')?.value || 'All';
+    const form = document.getElementById('fForm')?.value || 'all';
+    let matches = FINDER_DATA.filter(p => (goal === 'All' || p.category === goal) && (form === 'all' || p.formType === form));
+    if (!matches.length) matches = FINDER_DATA.filter(p => goal === 'All' || p.category === goal);
+    const out = document.getElementById('finderResults');
+    if (!out) return;
+    out.innerHTML = matches.slice(0, 3).map(p => '<div class="bg-white border border-[var(--color-border)] rounded-xl p-4 flex flex-col justify-between"><div><span class="text-[11px] font-bold uppercase text-[var(--color-primary)]">' + p.badge + ' · ' + p.format + '</span><h3 class="font-bold text-sm mt-1">' + p.name + '</h3><p class="text-xs text-slate-600 mt-1">' + p.bestFor + '</p></div><div class="mt-3 flex gap-2"><a href="/' + p.slug + '" class="flex-1 text-center text-xs font-semibold border border-[var(--color-border)] py-1.5 rounded-lg hover:bg-slate-50">Review</a><a href="' + p.url + '" rel="nofollow sponsored" target="_blank" class="flex-1 text-center text-xs font-semibold btn-primary py-1.5 rounded-lg">Official Site →</a></div></div>').join('');
+  }
+  document.addEventListener('DOMContentLoaded', runFinder);
+</script>`;
+
 const guidesSection = extraArticles.length ? `
   <section id="guides" class="mb-10">
     <div class="flex items-center justify-between mb-4">
@@ -348,33 +454,96 @@ const guidesSection = extraArticles.length ? `
     </div>
   </section>` : '';
 
+// VARIANT B: Versus Spec Hub (Search-First Centered Hero -> Finder -> Head-to-Head Strip -> Spec Matrix -> Catalog)
 const homeHtml = `
-  <section class="grid lg:grid-cols-3 gap-5 mb-10">
-    <a href="/${PRODUCTS[0].slug}" class="lg:col-span-2 relative rounded-2xl overflow-hidden shadow-md group min-h-[300px] flex items-end bg-slate-900">
-      <img src="${PRODUCTS[0].image}" alt="${esc(PRODUCTS[0].name)}" class="absolute inset-0 w-full h-full object-contain p-8 opacity-90 group-hover:scale-105 transition duration-500" />
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-transparent"></div>
-      <div class="relative p-6 text-white">
-        <span class="inline-block bg-[var(--color-primary)] text-xs font-bold px-2.5 py-1 rounded mb-2">${esc(PRODUCTS[0].category)}</span>
-        <h1 class="text-2xl sm:text-4xl font-extrabold mb-2">US Dietary Supplement Reviews &amp; Buyer Guides (2026)</h1>
-        <p class="text-sm text-slate-200 max-w-xl">Structured overviews of top-searched US wellness formulas — verify official labels, formats, and manufacturer pages before you buy.</p>
+  <section class="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white rounded-3xl p-8 sm:p-12 mb-8 text-center shadow-md">
+    <span class="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">2026 Supplement Spec &amp; Comparison Hub · ${PRODUCTS.length} Verified Formulas</span>
+    <h1 class="text-3xl sm:text-5xl font-extrabold max-w-3xl mx-auto leading-tight mb-4">Compare US Dietary Supplements Side by Side</h1>
+    <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-6">Structured ingredient overviews, format comparisons, and direct official manufacturer links — zero invented ratings or clinical claims.</p>
+    <div class="max-w-xl mx-auto">
+      <input id="searchBox" type="search" placeholder="Search formulas, ingredients, capsules, powders, drops..." class="w-full px-5 py-3.5 text-sm text-slate-900 rounded-full bg-white shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-400" />
+    </div>
+  </section>
+
+  <section id="finder" class="mb-10 bg-[var(--color-highlight)] border border-teal-200 rounded-2xl p-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-[var(--color-primary-dark)]">Interactive Supplement Goal &amp; Format Finder</h2>
+        <p class="text-xs text-slate-600">Filter by wellness category and preferred delivery format (capsules, tablets, powder, lozenge, or drops).</p>
       </div>
-    </a>
-    <div class="grid gap-4">
-      ${PRODUCTS.slice(1, 3).map((p) => `
-      <a href="/${p.slug}" class="relative rounded-2xl overflow-hidden shadow-sm group min-h-[140px] flex items-end bg-slate-900">
-        <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-4 opacity-90 group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
-        <div class="relative p-4 text-white">
-          <span class="text-[11px] font-bold uppercase text-teal-300">${esc(p.badge)} · ${esc(p.category)}</span>
-          <h2 class="text-lg font-bold">${esc(p.name)} Review</h2>
+      <div class="flex flex-wrap gap-3">
+        <select id="fGoal" onchange="runFinder()" class="text-xs font-semibold bg-white border border-[var(--color-border)] rounded-lg px-3 py-2">
+          <option value="All">All Wellness Categories</option>
+          ${CATEGORIES.slice(1).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+        </select>
+        <select id="fForm" onchange="runFinder()" class="text-xs font-semibold bg-white border border-[var(--color-border)] rounded-lg px-3 py-2">
+          <option value="all">Any Format</option>
+          <option value="capsule">Capsules</option>
+          <option value="tablet">Tablets</option>
+          <option value="powder">Powder Shake</option>
+          <option value="lozenge">Dissolvable Lozenge</option>
+          <option value="liquid">Liquid Drops</option>
+        </select>
+      </div>
+    </div>
+    <div id="finderResults" class="grid sm:grid-cols-3 gap-4"></div>
+  </section>
+
+  <section id="comparisons" class="mb-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-extrabold border-l-4 border-[var(--color-accent)] pl-3">Popular Head-to-Head Comparisons (${COMPARISONS.length} Matchups)</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      ${COMPARISONS.map((c) => `
+      <a href="/${c.slug}" class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-4 shadow-sm hover:border-[var(--color-primary)] transition flex flex-col justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase text-[var(--color-accent)]">Versus · ${esc(c.a.category)}</span>
+          <h3 class="text-sm font-bold mt-1 text-[var(--color-text)]">${esc(c.a.name)} <span class="text-[var(--color-primary)]">vs</span> ${esc(c.b.name)}</h3>
         </div>
+        <span class="mt-3 text-xs font-bold text-[var(--color-primary)]">View spec comparison →</span>
       </a>`).join('')}
+    </div>
+  </section>
+
+  <section id="matrix" class="mb-10 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-sm overflow-hidden">
+    <div class="p-5 border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-xl font-extrabold">Quick Format &amp; Use-Case Matrix (Top 6 Formulas)</h2>
+        <p class="text-xs text-[var(--color-muted)]">Factual format overview only. Verify Supplement Facts and current pricing directly on the official vendor site.</p>
+      </div>
+      <span class="text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-highlight)] px-3 py-1 rounded-full">Updated ${UPDATED_AT}</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-xs uppercase text-[var(--color-muted)] border-b border-[var(--color-border)]">
+          <tr>
+            <th class="py-3 px-4">Formula</th>
+            <th class="py-3 px-4">Focus Badge</th>
+            <th class="py-3 px-4">Format</th>
+            <th class="py-3 px-4">Best For</th>
+            <th class="py-3 px-4 text-right">Official</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--color-border)]">
+          ${PRODUCTS.slice(0, 6).map((p) => `
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 px-4 font-bold"><a href="/${p.slug}" class="hover:text-[var(--color-primary)]">${esc(p.name)}</a></td>
+            <td class="py-3 px-4"><span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-2.5 py-1 rounded-full">${esc(p.badge)}</span></td>
+            <td class="py-3 px-4 text-xs text-[var(--color-muted)]">${esc(p.format)}</td>
+            <td class="py-3 px-4 text-xs text-slate-700 max-w-xs">${esc(p.bestFor)}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <a href="/${p.slug}" class="text-xs font-semibold text-[var(--color-primary)] hover:underline mr-3">Review</a>
+              <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-3 py-1.5 rounded-lg inline-block">Official Site →</a>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section id="catalog" class="mb-10">
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-xl font-extrabold border-l-4 border-[var(--color-primary)] pl-3">Featured Supplement Reviews (${PRODUCTS.length} Verified Formulas)</h2>
+      <h2 class="text-xl font-extrabold border-l-4 border-[var(--color-primary)] pl-3">All Supplement Reviews (${PRODUCTS.length} Verified Formulas)</h2>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       ${PRODUCTS.map((p) => `
@@ -397,12 +566,14 @@ const homeHtml = `
       </article>`).join('')}
     </div>
   </section>
-  ${guidesSection}`;
+  ${guidesSection}
+  ${finderScript}`;
 
-fs.writeFileSync(path.join(outDir, 'index.html'), layout(`${THEME.siteName} — US Supplement Reviews & Buyer Guides (2026)`, THEME.tagline, '/', homeHtml));
+fs.writeFileSync(path.join(outDir, 'index.html'), layout(`${THEME.siteName} — US Supplement Reviews & Comparisons (2026)`, THEME.tagline, '/', homeHtml));
 
 for (const p of PRODUCTS) {
   const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
+  const prodComparisons = COMPARISONS.filter((c) => c.a.slug === p.slug || c.b.slug === p.slug);
   const schema = `<script type="application/ld+json">${JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'Product', name: p.name, category: p.category, image: p.image, description: p.summary },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -417,6 +588,14 @@ for (const p of PRODUCTS) {
     ]}
   ])}</script>`;
 
+  const stickyBar = `<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-[var(--color-border)] px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <div class="text-[10px] font-bold uppercase text-[var(--color-primary)]">${esc(p.badge)}</div>
+      <div class="text-xs font-extrabold truncate">${esc(p.name)}</div>
+    </div>
+    <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-4 py-2.5 rounded-lg shrink-0">Official Site →</a>
+  </div>`;
+
   const detailHtml = `
     <nav class="text-xs text-[var(--color-muted)] mb-4"><a href="/" class="hover:text-[var(--color-primary)]">Home</a> › <span>${esc(p.category)}</span> › <strong>${esc(p.name)}</strong></nav>
     <article class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
@@ -425,7 +604,7 @@ for (const p of PRODUCTS) {
           <img src="${p.image}" alt="${esc(p.name)}" class="max-h-56 object-contain" />
         </div>
         <div>
-          <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">${esc(p.category)} · ${esc(p.format)}</span>
+          <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">${esc(p.badge)} · ${esc(p.format)}</span>
           <h1 class="text-3xl font-extrabold mb-3">${esc(p.name)} Review (2026)</h1>
           <p class="text-sm text-[var(--color-muted)] mb-5 leading-relaxed">${esc(p.summary)}</p>
           <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="inline-block btn-primary font-bold px-6 py-3 rounded-lg">Visit Official Manufacturer Page →</a>
@@ -433,17 +612,47 @@ for (const p of PRODUCTS) {
         </div>
       </div>
 
-      <section class="mb-8">
-        <h2 class="text-xl font-bold mb-3">Key Overview Highlights</h2>
-        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
-          ${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}
-        </ul>
+      <section class="mb-8 bg-[var(--color-highlight)] border border-teal-200 rounded-xl p-5">
+        <h2 class="text-base font-extrabold text-[var(--color-primary-dark)] mb-2">Quick Editorial Verdict</h2>
+        <div class="grid sm:grid-cols-3 gap-4 text-xs text-slate-700">
+          <div><strong class="block text-slate-900 mb-1">Best For</strong>${esc(p.bestFor)}</div>
+          <div><strong class="block text-slate-900 mb-1">Not Ideal For</strong>${esc(p.notFor)}</div>
+          <div><strong class="block text-slate-900 mb-1">Verified Format</strong>${esc(p.format)}</div>
+        </div>
       </section>
 
-      <section class="mb-8 bg-slate-50 border border-[var(--color-border)] rounded-xl p-5">
-        <h2 class="text-lg font-bold mb-2">Important Buyer &amp; Safety Checklist</h2>
-        <p class="text-sm text-slate-600 leading-relaxed">Before purchasing any dietary supplement online, review the complete Supplement Facts panel, serving directions, allergen warnings, and refund policy directly on the official vendor website. This editorial overview is for informational purposes only and does not replace professional medical advice.</p>
+      <section class="mb-8 grid sm:grid-cols-2 gap-5">
+        <div class="border border-teal-200 bg-teal-50/40 rounded-xl p-5">
+          <h2 class="text-base font-bold text-teal-900 mb-3">Key Strengths (Pros)</h2>
+          <ul class="space-y-2 text-sm text-slate-700">${p.pros.map((x) => `<li class="flex gap-2"><span class="text-teal-700 font-bold">✓</span><span>${esc(x)}</span></li>`).join('')}</ul>
+        </div>
+        <div class="border border-amber-200 bg-amber-50/40 rounded-xl p-5">
+          <h2 class="text-base font-bold text-amber-900 mb-3">Considerations (Trade-Offs)</h2>
+          <ul class="space-y-2 text-sm text-slate-700">${p.cons.map((x) => `<li class="flex gap-2"><span class="text-amber-700 font-bold">•</span><span>${esc(x)}</span></li>`).join('')}</ul>
+        </div>
       </section>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">Verified Product Specifications</h2>
+        <div class="overflow-hidden border border-[var(--color-border)] rounded-xl">
+          <table class="w-full text-sm">
+            <tbody class="divide-y divide-[var(--color-border)]">
+              <tr><th class="bg-slate-50 text-left py-2.5 px-4 w-44 text-xs uppercase text-[var(--color-muted)]">Formula Name</th><td class="py-2.5 px-4 font-semibold">${esc(p.name)}</td></tr>
+              <tr><th class="bg-slate-50 text-left py-2.5 px-4 text-xs uppercase text-[var(--color-muted)]">Category</th><td class="py-2.5 px-4">${esc(p.category)}</td></tr>
+              <tr><th class="bg-slate-50 text-left py-2.5 px-4 text-xs uppercase text-[var(--color-muted)]">Format</th><td class="py-2.5 px-4">${esc(p.format)}</td></tr>
+              <tr><th class="bg-slate-50 text-left py-2.5 px-4 text-xs uppercase text-[var(--color-muted)]">Official Label</th><td class="py-2.5 px-4"><a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="text-[var(--color-primary)] font-semibold hover:underline">Verify Supplement Facts &amp; current pricing on official site →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      ${prodComparisons.length ? `
+      <section class="mb-8 bg-slate-50 border border-[var(--color-border)] rounded-xl p-5">
+        <h2 class="text-base font-bold mb-3">Compare ${esc(p.name)} Side by Side</h2>
+        <div class="flex flex-wrap gap-2">
+          ${prodComparisons.map((c) => `<a href="/${c.slug}" class="text-xs font-bold bg-white border border-[var(--color-border)] px-3 py-2 rounded-lg hover:border-[var(--color-primary)] text-[var(--color-primary)]">${esc(c.a.name)} vs ${esc(c.b.name)} →</a>`).join('')}
+        </div>
+      </section>` : ''}
 
       <section class="mb-8">
         <h2 class="text-xl font-bold mb-3">Frequently Asked Questions</h2>
@@ -477,7 +686,53 @@ for (const p of PRODUCTS) {
       </section>` : ''}
     </article>`;
 
-  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (2026) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema));
+  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (2026) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema, stickyBar));
+}
+
+for (const c of COMPARISONS) {
+  const { a, b } = c;
+  const title = `${a.name} vs ${b.name} (2026) — Side-by-Side Comparison`;
+  const desc = `Compare ${a.name} (${a.format}) vs ${b.name} (${b.format}): format, wellness focus, pros, considerations, and official manufacturer links.`;
+  const schema = `<script type="application/ld+json">${JSON.stringify([
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${THEME.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${THEME.siteUrl}/#comparisons` },
+      { '@type': 'ListItem', position: 3, name: `${a.name} vs ${b.name}`, item: `${THEME.siteUrl}/${c.slug}` }
+    ]},
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: `How do ${a.name} and ${b.name} differ?`, acceptedAnswer: { '@type': 'Answer', text: `${a.name} (${a.format}) is designed for ${a.bestFor.toLowerCase()}, while ${b.name} (${b.format}) is designed for ${b.bestFor.toLowerCase()}.` } },
+      { '@type': 'Question', name: `Where can I verify Supplement Facts for both formulas?`, acceptedAnswer: { '@type': 'Answer', text: `Check the official manufacturer pages linked in the table above for full Supplement Facts panels and return policies.` } }
+    ]}
+  ])}</script>`;
+
+  const vsHtml = `
+    <nav class="text-xs text-[var(--color-muted)] mb-4"><a href="/" class="hover:text-[var(--color-primary)]">Home</a> › <a href="/#comparisons" class="hover:text-[var(--color-primary)]">Comparisons</a> › <strong>${esc(a.name)} vs ${esc(b.name)}</strong></nav>
+    <article class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
+      <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">Side-by-Side Spec Comparison · ${esc(a.category)}</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mb-3">${esc(a.name)} vs ${esc(b.name)} (2026)</h1>
+      <p class="text-sm text-[var(--color-muted)] mb-6 leading-relaxed">Informational comparison of <strong>${esc(a.name)}</strong> and <strong>${esc(b.name)}</strong> based on format, intended wellness focus, and practical trade-offs.</p>
+      <div class="overflow-x-auto border border-[var(--color-border)] rounded-xl mb-8">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 border-b border-[var(--color-border)]">
+            <tr><th class="py-3 px-4 text-xs uppercase text-[var(--color-muted)] w-36">Attribute</th><th class="py-3 px-4 font-bold">${esc(a.name)}</th><th class="py-3 px-4 font-bold">${esc(b.name)}</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--color-border)]">
+            <tr><th class="py-3 px-4 bg-slate-50 text-xs uppercase text-[var(--color-muted)]">Preview</th><td class="py-3 px-4"><img src="${a.image}" alt="${esc(a.name)}" class="h-24 object-contain" /></td><td class="py-3 px-4"><img src="${b.image}" alt="${esc(b.name)}" class="h-24 object-contain" /></td></tr>
+            <tr><th class="py-3 px-4 bg-slate-50 text-xs uppercase text-[var(--color-muted)]">Focus</th><td class="py-3 px-4 font-semibold text-[var(--color-primary)]">${esc(a.badge)}</td><td class="py-3 px-4 font-semibold text-[var(--color-primary)]">${esc(b.badge)}</td></tr>
+            <tr><th class="py-3 px-4 bg-slate-50 text-xs uppercase text-[var(--color-muted)]">Format</th><td class="py-3 px-4">${esc(a.format)}</td><td class="py-3 px-4">${esc(b.format)}</td></tr>
+            <tr><th class="py-3 px-4 bg-slate-50 text-xs uppercase text-[var(--color-muted)]">Best For</th><td class="py-3 px-4">${esc(a.bestFor)}</td><td class="py-3 px-4">${esc(b.bestFor)}</td></tr>
+            <tr><th class="py-3 px-4 bg-slate-50 text-xs uppercase text-[var(--color-muted)]">Consideration</th><td class="py-3 px-4 text-slate-600">${esc(a.cons[0])}</td><td class="py-3 px-4 text-slate-600">${esc(b.cons[0])}</td></tr>
+            <tr><th class="py-3 px-4 bg-slate-50 text-xs uppercase text-[var(--color-muted)]">Official Site</th><td class="py-3 px-4"><a href="${esc(a.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-4 py-2 rounded-lg inline-block">Visit ${esc(a.name)} →</a></td><td class="py-3 px-4"><a href="${esc(b.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-4 py-2 rounded-lg inline-block">Visit ${esc(b.name)} →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="border border-[var(--color-border)] rounded-xl p-5"><h2 class="text-base font-bold mb-2">Consider ${esc(a.name)} if...</h2><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">${a.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><a href="/${a.slug}" class="inline-block mt-4 text-xs font-bold text-[var(--color-primary)] hover:underline">Read full review →</a></div>
+        <div class="border border-[var(--color-border)] rounded-xl p-5"><h2 class="text-base font-bold mb-2">Consider ${esc(b.name)} if...</h2><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">${b.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><a href="/${b.slug}" class="inline-block mt-4 text-xs font-bold text-[var(--color-primary)] hover:underline">Read full review →</a></div>
+      </div>
+    </article>`;
+
+  fs.writeFileSync(path.join(outDir, `${c.slug}.html`), layout(`${title} | ${THEME.siteName}`, desc, `/${c.slug}.html`, vsHtml, schema));
 }
 
 for (const a of extraArticles) {
@@ -487,20 +742,21 @@ for (const a of extraArticles) {
       <h1 class="text-3xl font-extrabold mb-3">${esc(a.title)}</h1>
       <p class="text-xs text-slate-400 mb-6">Published ${esc(a.publishedAt)} · Editorial Guide</p>
       <div class="space-y-4 text-slate-700 leading-relaxed">${a.html}</div>
-      <div class="mt-8 pt-6 border-t border-[var(--color-border)]">
-        <a href="/#catalog" class="inline-block btn-primary font-bold px-5 py-2.5 rounded-lg text-sm">Browse All ${PRODUCTS.length} Supplement Reviews →</a>
+      <div class="mt-8 pt-6 border-t border-[var(--color-border)] flex flex-wrap gap-3">
+        <a href="/#matrix" class="inline-block btn-primary font-bold px-5 py-2.5 rounded-lg text-sm">View Supplement Comparison Matrix →</a>
+        <a href="/#comparisons" class="inline-block border border-[var(--color-border)] font-bold px-5 py-2.5 rounded-lg text-sm hover:bg-slate-50">Browse Head-to-Head Matchups</a>
       </div>
     </article>`));
 }
 
-fs.writeFileSync(path.join(outDir, 'disclosure.html'), layout(`Affiliate Disclosure | ${THEME.siteName}`, 'Affiliate transparency disclosure', '/disclosure.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto space-y-3"><h1 class="text-2xl font-bold">Affiliate Disclosure</h1><p class="text-slate-600 text-sm leading-relaxed">${esc(THEME.siteName)} participates in affiliate marketing programs (including Digistore24). When you click a link to an official manufacturer page and complete a purchase, we may earn a commission at no additional cost to you. We never invent prices, discounts, or clinical claims.</p></section>`));
+fs.writeFileSync(path.join(outDir, 'disclosure.html'), layout(`Affiliate Disclosure | ${THEME.siteName}`, 'Affiliate transparency disclosure', '/disclosure.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto space-y-3"><h1 class="text-2xl font-bold">Affiliate Disclosure</h1><p class="text-slate-600 text-sm leading-relaxed">${esc(THEME.siteName)} participates in affiliate marketing programs (including Digistore24). When you click a link to an official manufacturer page and complete a purchase, we may earn a commission at no additional cost to you. We never invent prices, ratings, or clinical claims.</p></section>`));
 fs.writeFileSync(path.join(outDir, 'privacy.html'), layout(`Privacy Policy | ${THEME.siteName}`, 'Privacy Policy', '/privacy.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto"><h1 class="text-2xl font-bold mb-4">Privacy Policy</h1><p class="text-slate-600 text-sm">We respect visitor privacy and do not collect personal health data. External vendor sites operate under their own privacy policies.</p></section>`));
 fs.writeFileSync(path.join(outDir, 'terms.html'), layout(`Terms of Use | ${THEME.siteName}`, 'Terms of Use', '/terms.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto"><h1 class="text-2xl font-bold mb-4">Terms of Use</h1><p class="text-slate-600 text-sm">All content is informational only and does not constitute medical advice. Always consult a qualified healthcare professional before using dietary supplements.</p></section>`));
 
-const urls = ['/', ...PRODUCTS.map((p) => `/${p.slug}`), ...extraArticles.map((a) => `/${a.slug}`), '/disclosure', '/privacy', '/terms'];
+const urls = ['/', ...PRODUCTS.map((p) => `/${p.slug}`), ...COMPARISONS.map((c) => `/${c.slug}`), ...extraArticles.map((a) => `/${a.slug}`), '/disclosure', '/privacy', '/terms'];
 fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${THEME.siteUrl}${u}</loc><lastmod>${UPDATED_AT}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${THEME.siteUrl}/sitemap.xml\n`);
 fs.writeFileSync(path.join(outDir, `${THEME.indexNowKey}.txt`), `${THEME.indexNowKey}\n`);
 fs.writeFileSync(path.join(outDir, 'ads.txt'), `google.com, ${THEME.adsenseId.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
 fs.writeFileSync(path.join(outDir, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(THEME.siteName)}</title><link>${THEME.siteUrl}/</link><description>${esc(THEME.tagline)}</description><language>en-us</language>${extraArticles.slice(0, 10).map((a) => `<item><title>${esc(a.title)}</title><link>${THEME.siteUrl}/${esc(a.slug)}</link><description>${esc(a.description)}</description></item>`).join('')}</channel></rss>\n`);
-console.log(`VitalBio Review generated successfully (${urls.length} URLs)!`);
+console.log(`VitalBio Review v2 (Versus Spec Hub) generated successfully (${urls.length} URLs, ${COMPARISONS.length} A vs B pages)!`);
