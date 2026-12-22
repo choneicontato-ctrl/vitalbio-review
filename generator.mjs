@@ -400,7 +400,7 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '', stickyBar = 
         </ul>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-[var(--color-border)] text-center">© 2026 ${esc(THEME.siteName)} · Independent Supplement Spec Hub · Updated ${UPDATED_AT}</div>
+    <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-[var(--color-border)] text-center">© ${new Date().getFullYear()} ${esc(THEME.siteName)} · Independent Supplement Spec Hub · Updated ${UPDATED_AT}</div>
   </footer>
 
   <script>
@@ -605,7 +605,7 @@ const homeHtml = `
   ${guidesSection}
   ${finderScript}`;
 
-fs.writeFileSync(path.join(outDir, 'index.html'), layout(`${THEME.siteName} — US Supplement Reviews & Comparisons (2026)`, THEME.tagline, '/', homeHtml));
+fs.writeFileSync(path.join(outDir, 'index.html'), layout(`${THEME.siteName} — US Supplement Reviews & Comparisons (${new Date().getFullYear()})`, THEME.tagline, '/', homeHtml));
 
 for (const p of PRODUCTS) {
   const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
@@ -641,7 +641,7 @@ for (const p of PRODUCTS) {
         </div>
         <div>
           <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">${esc(p.badge)} · ${esc(p.format)}</span>
-          <h1 class="text-3xl font-extrabold mb-3">${esc(p.name)} Review (2026)</h1>
+          <h1 class="text-3xl font-extrabold mb-3">${esc(p.name)} Review (${new Date().getFullYear()})</h1>
           <p class="text-sm text-[var(--color-muted)] mb-5 leading-relaxed">${esc(p.summary)}</p>
           <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="inline-block btn-primary font-bold px-6 py-3 rounded-lg">Visit Official Manufacturer Page →</a>
           <p class="text-[11px] text-slate-400 mt-2">Affiliate link: we may earn a commission at no extra cost to you.</p>
@@ -722,12 +722,12 @@ for (const p of PRODUCTS) {
       </section>` : ''}
     </article>`;
 
-  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (2026) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema, stickyBar));
+  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (${new Date().getFullYear()}) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema, stickyBar));
 }
 
 for (const c of COMPARISONS) {
   const { a, b } = c;
-  const title = `${a.name} vs ${b.name} (2026) — Side-by-Side Comparison`;
+  const title = `${a.name} vs ${b.name} (${new Date().getFullYear()}) — Side-by-Side Comparison`;
   const desc = `Compare ${a.name} (${a.format}) vs ${b.name} (${b.format}): format, wellness focus, pros, considerations, and official manufacturer links.`;
   const schema = `<script type="application/ld+json">${JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -745,7 +745,7 @@ for (const c of COMPARISONS) {
     <nav class="text-xs text-[var(--color-muted)] mb-4"><a href="/" class="hover:text-[var(--color-primary)]">Home</a> › <a href="/#comparisons" class="hover:text-[var(--color-primary)]">Comparisons</a> › <strong>${esc(a.name)} vs ${esc(b.name)}</strong></nav>
     <article class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
       <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">Side-by-Side Spec Comparison · ${esc(a.category)}</span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold mb-3">${esc(a.name)} vs ${esc(b.name)} (2026)</h1>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mb-3">${esc(a.name)} vs ${esc(b.name)} (${new Date().getFullYear()})</h1>
       <p class="text-sm text-[var(--color-muted)] mb-6 leading-relaxed">Informational comparison of <strong>${esc(a.name)}</strong> and <strong>${esc(b.name)}</strong> based on format, intended wellness focus, and practical trade-offs.</p>
       <div class="overflow-x-auto border border-[var(--color-border)] rounded-xl mb-8">
         <table class="w-full text-sm text-left">
